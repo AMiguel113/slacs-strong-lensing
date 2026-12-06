@@ -1,0 +1,18 @@
+{
+  "sky_median_e_s": 0.0886373445391655,
+  "background_rms_e_s": 0.015035904835212997,
+  "cutout_corner_rms_e_s": 0.033935888088255914,
+  "exptime_s": 420.0,
+  "pixel_scale_arcsec": 0.04999999999999824,
+  "photflam": 7.005213e-20,
+  "photplam_A": 8047.6597,
+  "psf_star_id": 0,
+  "psf_size_px": 31,
+  "psf_star_xy": [
+    2944,
+    1801
+  ],
+  "psf_fwhm_px": 2.6908245968605917,
+  "psf_ellipticity": 0.05961841751408099,
+  "masked_pixels": 98
+}

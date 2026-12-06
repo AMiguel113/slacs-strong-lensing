@@ -16,3 +16,4 @@
 
 ## 4. Bitácora cronológica de consultas
 - **Etapa 0:** Diseño de arquitectura del repositorio, entorno reproducible en Mamba y estructura de bitácora de IA.
+- **Etapa 2:** Implementación de `src/01_download_data.py` y `src/02_cutout_and_inspect.py` para consulta en MAST (`HST ACS/WFC F814W`), auditoría de encabezados WCS/fotométricos (`EXPTIME`, `PHOTFLAM`, `PHOTPLAM`), refinamiento astrométrico del centroide óptico mediante suavizado gaussiano + centro de masa y generación del recorte científico `80x80` px (`4.0'' x 4.0''`) con verificación visual del anillo de Einstein.

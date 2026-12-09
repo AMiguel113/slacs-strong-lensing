@@ -173,22 +173,28 @@ def extract_centered_psf(sci_data: np.ndarray, x: int, y: int, psf_size: int = 3
 
 
 def build_cosmic_ray_mask(
-    cutout_clean: np.ndarray, sky_std: float, safe_radius_px: float = 29.0
+    cutout_clean: np.ndarray,
+    sky_std: float,
+    safe_radius_px: float = 29.0,
+    core_radius_px: float = 10.0,
 ) -> np.ndarray:
-    """Construye máscara para lenstronomy (1=incluir, 0=enmascarar) aislando rayos cósmicos por filtro paso-alto."""
+    """Construye máscara para lenstronomy (1=incluir, 0=enmascarar) aislando rayos cósmicos interiores y periféricos."""
     ny, nx = cutout_clean.shape
     yy, xx = np.mgrid[0:ny, 0:nx]
     rr = np.hypot(xx - (nx - 1) / 2.0, yy - (ny - 1) / 2.0)
 
-    # Restar componente suave (alas de la galaxia + fondo) para aislar solo picos compactos
-    smooth = median_filter(cutout_clean, size=9)
+    # Mediana 7x7: conserva el anillo suave y las alas, pero borra impactos puntuales de rayos cósmicos
+    smooth = median_filter(cutout_clean, size=7)
     spikes = cutout_clean - smooth
     _, _, spike_rms = sigma_clipped_stats(spikes[rr > safe_radius_px], sigma=3.0, maxiters=5)
-    threshold = 6.0 * max(sky_std, float(spike_rms))
+    base_rms = max(sky_std, float(spike_rms))
 
-    outliers = (rr > safe_radius_px) & (spikes > threshold)
-    # Dilatar 1 píxel para cubrir también las alas del rayo cósmico
-    outliers_dilated = binary_dilation(outliers, iterations=1) & (rr > safe_radius_px - 1.0)
+    # Umbral más estricto sobre la región del anillo (10 < r <= 29 px) y estándar afuera (r > 29 px)
+    inner_cr = (rr > core_radius_px) & (rr <= safe_radius_px) & (spikes > 12.0 * base_rms)
+    outer_cr = (rr > safe_radius_px) & (spikes > 6.0 * base_rms)
+
+    outliers = inner_cr | outer_cr
+    outliers_dilated = binary_dilation(outliers, iterations=1) & (rr > core_radius_px)
 
     mask = np.ones((ny, nx), dtype=np.int16)
     mask[outliers_dilated] = 0

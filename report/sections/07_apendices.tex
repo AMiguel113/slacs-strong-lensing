@@ -1,0 +1,35 @@
+\section{Historial de Versiones y Reproducibilidad}
+\label{app:reproducibilidad}
+
+Todo el código fuente, los parámetros calibrados, los archivos de configuración del entorno virtual, las figuras en formato vectorial y el código fuente en \LaTeX\ de este reporte se encuentran disponibles públicamente bajo control de versiones en GitHub:
+\begin{center}
+\url{https://github.com/AMiguel113/slacs-strong-lensing}
+\end{center}
+
+El entorno computacional se aisló mediante \texttt{Mamba} (\texttt{Python 3.11}, ambiente \texttt{astro\_lens}) con dependencias fijadas en \texttt{requirements.txt}, incluyendo \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{astropy}, \texttt{astroquery}, \texttt{lenstronomy}, \texttt{emcee} y \texttt{tqdm}. Los archivos binarios pesados (\nolinkurl{data/raw/*.fits} y artículos en \nolinkurl{papers/*.pdf}) están excluidos mediante \texttt{.gitignore} y se recuperan de manera determinista ejecutando el flujo secuencial de cinco scripts en \texttt{src/}: \nolinkurl{01_download_data.py} (descarga MAST), \nolinkurl{02_cutout_and_inspect.py} (auditoría WCS y recorte centrado), \nolinkurl{03_calibration.py} (ruido de fondo, PSF empírica y máscara paso-alto de rayos cósmicos), \nolinkurl{04_lens_modeling.py} (ajuste PSO y muestreo MCMC en \texttt{lenstronomy}) y \nolinkurl{05_cosmology_and_mass.py} (integración FLRW, balance de masas y curvas de sensibilidad). El historial cronológico de \emph{commits} documenta cada etapa de desarrollo, calibración, modelado y redacción.
+
+\section{Declaración de Uso de Inteligencia Artificial}
+\label{app:ia}
+
+Durante la elaboración de este proyecto se utilizó el modelo de lenguaje \textbf{Google Gemini} como herramienta de asistencia técnica y editorial. El empleo de la herramienta se restringió a funciones de apoyo en planeación por etapas, consulta de sintaxis de librerías científicas (\texttt{astroquery}, \texttt{astropy}, \texttt{lenstronomy}, \texttt{emcee}), depuración de errores de ejecución y estructuración y revisión estilística en \LaTeX.
+
+La totalidad de las ejecuciones computacionales, la inspección visual de datos e imágenes diagnósticas, la selección empírica de la estrella PSF, la detección de anomalías en el enmascaramiento de rayos cósmicos, la verificación numérica de las integrales FLRW frente a \texttt{astropy.cosmology.Planck18}, la comprobación manual de las ecuaciones y el contraste crítico de resultados frente a \citet{Bolton2008} y \citet{Auger2009} fueron realizados y validados directamente por el autor. La Tabla~\ref{tab:ai_log} resume el uso cronológico por etapa; la bitácora detallada se conserva en el archivo \texttt{DECLARACION\_IA.md} dentro del repositorio de GitHub.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resumen cronológico del uso de inteligencia artificial y verificación independiente por etapa.}
+    \label{tab:ai_log}
+    \small
+    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
+        \toprule
+        \textbf{Etapa} & \textbf{Asistencia recibida (Google Gemini)} & \textbf{Ejecución y verificación del autor} \\
+        \midrule
+        0--1 & Planeación de arquitectura de proyecto, \texttt{.gitignore} y guía de lectura dirigida de referencias SLACS. & Creación del entorno Mamba (\texttt{astro\_lens}), repositorio Git/GitHub, lectura de artículos y verificación teórica de $D_{ls} \neq D_s - D_l$. \\
+        2 & Sintaxis de consulta MAST en \texttt{astroquery} y estrategia de centrado astrométrico con filtro gaussiano. & Descarga del producto \texttt{\_drc.fits}, auditoría de encabezados WCS/fotométricos e inspección visual del recorte centrado de $80 \times 80\ \mathrm{px}$. \\
+        3 & Implementación de \emph{sigma-clipping}, recentrado sub-píxel de PSF y refinamiento a filtro paso-alto para rayos cósmicos. & Selección visual de la estrella PSF (\texttt{ID [0]}, sin saturación), detección de sobreenmascaramiento inicial en alas y validación de máscara final. \\
+        4 & Configuración de diccionarios de \texttt{lenstronomy}, corrección de aserción en píxeles enmascarados y ajuste de caminantes \texttt{emcee} ($48$). & Ejecución de PSO y MCMC, diagnóstico de secuestro por rayos cósmicos interiores, evaluación de doble Sérsic y validación de $\thetaE$ contra SLACS~V. \\
+        5 & Estructura de \nolinkurl{05_cosmology_and_mass.py} y diseño gráfico de sensibilidad cosmológica e IMF. & Validación numérica de la cuadratura FLRW contra \texttt{Planck18} ($< 0.1\%$), verificación de propagación de errores y contraste con SLACS~IX. \\
+        6 & Plantilla modular en \LaTeX, revisión bibliográfica BibTeX y depuración estilística hacia prosa científica concisa. & Compilación local con \texttt{pdflatex}/\texttt{bibtex}, auditoría cifra por cifra contra los JSON generados y control de versiones en GitHub. \\
+        \bottomrule
+    \end{tabular}
+\end{table}

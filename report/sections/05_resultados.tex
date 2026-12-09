@@ -13,12 +13,14 @@ El modelo \texttt{SIE+SHEAR} con doble perfil de Sérsic para la lente alcanza $
 
 El mapa de residuales (Panel~C) es consistente con ruido aleatorio, sin arcos remanentes ni patrones dipolares en el núcleo. Que $\chi^2_\nu$ resulte menor que la unidad responde a la correlación espacial entre píxeles vecinos introducida por el algoritmo de \emph{drizzling} en productos \texttt{\_drc.fits}, lo que provoca que la varianza independiente por píxel de la Ec.~\eqref{eq:pixel_variance} sea ligeramente conservadora. En el plano fuente (Panel~D), la galaxia de fondo reconstruida ($\Reff = 0.150''$, $n = 1.15$, morfología compatible con un disco compacto a $z_s = 0.5241$) cruza directamente la cáustica tangencial en astroide, produciendo el anillo de Einstein casi completo.
 
-La Tabla~\ref{tab:fit_params} resume los parámetros del potencial de masa obtenidos con PSO y MCMC junto con el valor de referencia de SLACS~V \citep{Bolton2008}. La mediana posterior $\thetaE = 1.2148^{+0.0022}_{-0.0026}''$ concuerda a $+0.40\%$ con el valor publicado ($\theta_{E,\mathrm{SLACS}} = 1.21''$). El potencial deflector presenta elipticidad moderada ($q_{\mathrm{SIE}} = 0.867$), cizallamiento externo débil ($|\gamma_{\mathrm{ext}}| = 0.0279$) y centroide alineado con el pico luminoso dentro de $\sim 0.02''$ ($< 0.5\ \mathrm{px}$). En el brillo superficial de la lente, la inversión lineal asignó amplitud negativa a la componente interna ($\Reff = 1.083''$, $n = 1.33$, $\mathrm{amp} = -56.22\ \mathrm{e^-\,s^{-1}}$) y positiva a la envolvente externa ($\Reff = 2.430''$, $n = 4.45$, $\mathrm{amp} = +41.40\ \mathrm{e^-\,s^{-1}}$); ambas operan como una base empírica cuya suma permanece estrictamente positiva en todo el dominio y suaviza la cúspide central de un perfil de de Vaucouleurs.
+La Tabla~\ref{tab:fit_params} resume los parámetros del potencial de masa obtenidos con PSO y MCMC junto con el valor de referencia de SLACS~V \citep{Bolton2008}. La mediana posterior $\thetaE = 1.2148^{+0.0022}_{-0.0026}{}''$ concuerda a $+0.40\%$ con el valor publicado ($\theta_{E,\mathrm{SLACS}} = 1.21''$). El potencial deflector presenta elipticidad moderada ($q_{\mathrm{SIE}} = 0.867$), cizallamiento externo débil ($|\gamma_{\mathrm{ext}}| = 0.0279$) y centroide alineado con el pico luminoso dentro de $\sim 0.02''$ ($< 0.5\ \mathrm{px}$). En el brillo superficial de la lente, la inversión lineal asignó amplitud negativa a la componente interna ($\Reff = 1.083''$, $n = 1.33$, $\mathrm{amp} = -56.22\ \mathrm{e^-\,s^{-1}}$) y positiva a la envolvente externa ($\Reff = 2.430''$, $n = 4.45$, $\mathrm{amp} = +41.40\ \mathrm{e^-\,s^{-1}}$); ambas operan como una base empírica cuya suma permanece estrictamente positiva en todo el dominio y suaviza la cúspide central de un perfil de de Vaucouleurs.
 
 \begin{table}[htbp]
     \centering
     \caption{Parámetros del potencial de masa (\texttt{SIE+SHEAR}) y bondad de ajuste para SDSS~J1627-0053.}
     \label{tab:fit_params}
+    \small
+    \setlength{\tabcolsep}{5pt}
     \begin{tabular}{lccc}
         \toprule
         \textbf{Parámetro} & \textbf{Óptimo PSO} & \textbf{Mediana MCMC ($\pm 1\sigma$)} & \textbf{SLACS~V \citep{Bolton2008}} \\
@@ -53,6 +55,8 @@ En la rama electromagnética, la luz sin convolucionar de la lente encerrada en 
     \centering
     \caption{Distancias FLRW, fotometría de apertura ($r \le \thetaE$) y presupuesto de masa proyectada para SDSS~J1627-0053.}
     \label{tab:mass_budget}
+    \small
+    \setlength{\tabcolsep}{5pt}
     \begin{tabular}{lcll}
         \toprule
         \textbf{Cantidad} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad / Nota} \\

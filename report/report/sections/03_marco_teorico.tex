@@ -1,0 +1,100 @@
+\section{Marco Teórico}
+\label{sec:marco_teorico}
+
+\subsection{Métrica FLRW y distancias cosmológicas}
+En un universo homogéneo, isotrópico y espacialmente plano ($k = 0$), el elemento de línea de Friedmann-Lemaître-Robertson-Walker (FLRW) se escribe como \citep{Ryden2017}:
+\begin{equation}
+ds^2 = -c^2 dt^2 + a^2(t)\left(d\chi^2 + \chi^2 d\Omega^2\right),
+\label{eq:flrw}
+\end{equation}
+donde $a(t) = (1+z)^{-1}$ es el factor de escala (con $a_0 = 1$ en la época actual), $\chi$ la coordenada comóvil radial y $d\Omega^2 = d\theta^2 + \sin^2\theta\,d\phi^2$. En la época tardía dominada por materia no relativista y constante cosmológica ($\Omega_m + \Omega_\Lambda = 1$), la tasa de expansión sigue la ecuación de Friedmann:
+\begin{equation}
+H(z) = H_0 \sqrt{\Omega_m (1+z)^3 + \Omega_\Lambda}.
+\label{eq:hubble}
+\end{equation}
+A lo largo de una geodésica nula radial ($ds^2 = 0$), el desplazamiento comóvil satisface $d\chi = c\,dt / a(t) = c\,dz / H(z)$, por lo que la distancia comóvil hasta un corrimiento al rojo $z$ es:
+\begin{equation}
+\chi(z) = \frac{c}{H_0} \int_0^z \frac{dz'}{\sqrt{\Omega_m (1+z')^3 + \Omega_\Lambda}}.
+\label{eq:chi}
+\end{equation}
+
+El análisis de lentes gravitacionales emplea simultáneamente la distancia de diámetro angular $D_A(z)$ (que relaciona extensiones físicas transversales con ángulos observados) y la distancia de luminosidad $D_L(z)$ (que relaciona flujo bolométrico o monocromático con luminosidad intrínseca):
+\begin{equation}
+D_A(z) = \frac{\chi(z)}{1+z}, \qquad D_L(z) = (1+z)\chi(z).
+\label{eq:da_dl}
+\end{equation}
+En una hipersuperficie espacial plana las distancias comóviles son aditivas, $\chi_{ls} = \chi(z_s) - \chi(z_l)$, pero las distancias de diámetro angular no lo son. La separación física transversal entre dos rayos que divergen un ángulo $d\theta$ desde la lente ($z_l$) al alcanzar el plano de la fuente ($z_s$) se evalúa al factor de escala de emisión $a(t_s) = (1+z_s)^{-1}$, es decir, $d\ell = a(t_s)[\chi(z_s) - \chi(z_l)]\,d\theta$. En consecuencia, la distancia de diámetro angular entre lente y fuente es \citep{Schneider2006}:
+\begin{equation}
+D_{ls} = \frac{\chi(z_s) - \chi(z_l)}{1+z_s} \neq D_s - D_l.
+\label{eq:dls}
+\end{equation}
+
+\subsection{Deflexión gravitacional en campo débil y ecuación de la lente}
+Una galaxia deflector con potencial newtoniano cuasiestático $|\Phi|/c^2 \ll 1$ induce una perturbación escalar sobre el fondo FLRW que, en el \emph{gauge} newtoniano y en términos del tiempo conforme $d\tau = dt/a$, adopta la forma \citep{Narayan1996}:
+\begin{equation}
+ds^2 = a^2(\tau)\left[ -\left(1 + \frac{2\Phi}{c^2}\right)c^2 d\tau^2 + \left(1 - \frac{2\Phi}{c^2}\right)d\vec{x}^2 \right].
+\label{eq:perturbed_metric}
+\end{equation}
+Imponiendo $ds^2 = 0$ y expandiendo a primer orden en $\Phi/c^2$, la velocidad coordenada de la luz se reduce a $v = |d\vec{x}/d\tau| \approx c(1 + 2\Phi/c^2)$. Al ser $\Phi < 0$, la propagación de fotones resulta formalmente equivalente a la óptica geométrica en un medio con índice de refracción efectivo:
+\begin{equation}
+n(\vec{x}) = \frac{c}{v} \approx 1 - \frac{2\Phi(\vec{x})}{c^2}.
+\label{eq:refractive_index}
+\end{equation}
+Por el principio variacional de Fermat ($\delta \int n\,dl = 0$) bajo la aproximación de Born (integrando a lo largo de la trayectoria recta no perturbada), el ángulo de deflexión es el integral del gradiente transversal de $\Phi$:
+\begin{equation}
+\hat{\vec{\alpha}} = -\int_{-\infty}^{\infty} \vec{\nabla}_\perp n\,dl = \frac{2}{c^2} \int_{-\infty}^{\infty} \vec{\nabla}_\perp \Phi\,dl.
+\label{eq:alpha_general}
+\end{equation}
+Para una distribución esférica con masa $M$ dentro del parámetro de impacto $b$, donde $\Phi = -GM/\sqrt{b^2+l^2}$, la integración produce $\hat{\alpha}(b) = 4GM/(c^2 b)$. El factor $4$ —doble de la predicción newtoniana— proviene de las contribuciones idénticas de $g_{00}$ (dilatación temporal) y $g_{ij}$ (curvatura espacial) en la Ec.~\eqref{eq:perturbed_metric}. Para una distribución extendida cuya extensión longitudinal es despreciable frente a $D_l, D_s, D_{ls}$ (aproximación de lente delgada), el potencial tridimensional se proyecta en la densidad superficial de masa $\Sigma(\vec{\xi}) = \int \rho(\vec{\xi}, l)\,dl$, y por superposición lineal la Ec.~\eqref{eq:alpha_general} se generaliza a:
+\begin{equation}
+\hat{\vec{\alpha}}(\vec{\xi}) = \frac{4G}{c^2} \int \Sigma(\vec{\xi}') \frac{\vec{\xi} - \vec{\xi}'}{|\vec{\xi} - \vec{\xi}'|^2}\,d^2\xi'.
+\label{eq:alpha_thin}
+\end{equation}
+
+En el régimen de ángulos pequeños ($\theta, \beta, \hat{\alpha} \ll 1$), la geometría sobre el plano de la fuente impone $D_s\vec{\theta} = D_s\vec{\beta} + D_{ls}\hat{\vec{\alpha}}(D_l\vec{\theta})$, dando lugar a la ecuación de la lente:
+\begin{equation}
+\vec{\beta} = \vec{\theta} - \frac{D_{ls}}{D_s}\hat{\vec{\alpha}}(D_l\vec{\theta}) \equiv \vec{\theta} - \vec{\alpha}(\vec{\theta}),
+\label{eq:lens_eq}
+\end{equation}
+donde $\vec{\beta}$ designa la posición angular real de la fuente, $\vec{\theta}$ la posición observada y $\vec{\alpha}(\vec{\theta})$ el ángulo de deflexión reducido. Introduciendo la densidad superficial crítica:
+\begin{equation}
+\Sigmacrit = \frac{c^2}{4\pi G}\frac{D_s}{D_l D_{ls}},
+\label{eq:sigma_crit}
+\end{equation}
+y la convergencia adimensional $\kappa(\vec{\theta}) = \Sigma(D_l\vec{\theta})/\Sigmacrit$, una distribución axialmente simétrica alineada con la fuente ($\vec{\beta} = 0$) forma un anillo de Einstein de radio angular $\thetaE$ que satisface $\bar{\kappa}(<\thetaE) = 1$. De las Ecs.~\eqref{eq:alpha_thin}--\eqref{eq:sigma_crit} se sigue directamente la masa total proyectada encerrada dentro del cilindro de radio físico $R_E = D_l\thetaE$:
+\begin{equation}
+\Mtot(<\thetaE) = \pi R_E^2 \Sigmacrit = \frac{c^2}{4G}\frac{D_l D_s}{D_{ls}}\thetaE^2.
+\label{eq:mtot}
+\end{equation}
+Esta relación es independiente del estado dinámico, la anisotropía orbital o la emisividad electromagnética de la materia deflectora.
+
+\subsection{Perfil SIE, parametrización fotométrica y degeneraciones}
+Para capturar la elipticidad de galaxias elípticas masivas, la convergencia se modela habitualmente como un Elipsoide Isotérmico Singular (\texttt{SIE}; \citealp{Kormann1994}):
+\begin{equation}
+\kappa_{\mathrm{SIE}}(x, y) = \frac{\thetaE}{2\sqrt{q x^2 + y^2/q}},
+\label{eq:sie}
+\end{equation}
+expresado en el marco de ejes principales con relación de ejes $q \in (0, 1]$. En la optimización numérica, \texttt{lenstronomy} reemplaza $(q, \phi)$ por las elipticidades complejas continuas \citep{Birrer2018}:
+\begin{equation}
+e_1 = \frac{1-q}{1+q}\cos(2\phi), \qquad e_2 = \frac{1-q}{1+q}\sin(2\phi),
+\label{eq:ellipticity}
+\end{equation}
+evitando discontinuidades periódicas en el ángulo de posición $\phi$. Al potencial \texttt{SIE} se superpone un cizallamiento externo (\emph{shear}) de componentes $(\gamma_1, \gamma_2)$ que representa la perturbación de marea a primer orden debida a estructuras a lo largo de la línea de visión.
+
+El brillo superficial tanto de la lente como de la fuente se representa mediante perfiles elípticos de Sérsic:
+\begin{equation}
+I(R) = I_e \exp\left\{ -b_n \left[ \left(\frac{R}{\Reff}\right)^{1/n} - 1 \right] \right\},
+\label{eq:sersic}
+\end{equation}
+caracterizados por el radio efectivo $\Reff$ y el índice de concentración $n$, con $b_n$ determinado por $\Gamma(2n) = 2\gamma(2n, b_n)$. Conocida la luminosidad de apertura $L(<\thetaE)$ de la lente y adoptando una relación masa-luminosidad estelar $\Upsilon_* = \Mstar/L$ fija por la Función Inicial de Masa (IMF), la fracción proyectada de materia oscura se define como:
+\begin{equation}
+\fDM(<\thetaE) = 1 - \frac{\Mstar(<\thetaE)}{\Mtot(<\thetaE)} = 1 - \frac{\Upsilon_* L(<\thetaE)}{\Mtot(<\thetaE)}.
+\label{eq:fdm}
+\end{equation}
+
+Finalmente, conviene consignar una invariancia inherente al lenteo fuerte basada únicamente en posiciones y razones de flujo de imágenes: la \emph{degeneración de lámina de masa} (\emph{Mass-Sheet Degeneracy}; \citealp{Schneider2006}). La transformación simultánea
+\begin{equation}
+\kappa_\lambda(\vec{\theta}) = \lambda\kappa(\vec{\theta}) + (1-\lambda), \qquad \vec{\beta}_\lambda = \lambda\vec{\beta},
+\label{eq:msd}
+\end{equation}
+deja invariantes las posiciones observadas $\vec{\theta}$ y las razones de magnificación entre imágenes, reescalando únicamente el tamaño intrínseco de la fuente y el perfil radial de masa. El modelo \texttt{SIE} rompe esta degeneración al fijar la pendiente logarítmica radial de la densidad tridimensional en $\rho(r) \propto r^{-2}$, una hipótesis bien corroborada por el conjunto SLACS cuando se combina lenteo con cinemática estelar \citep{Bolton2008, Auger2009}.

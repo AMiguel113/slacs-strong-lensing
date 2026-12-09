@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\graphicspath{{../figures/}{figures/}}
+
+% Maquetación limpia de encabezados, secciones y tablas
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Lentes gravitacionales fuertes y materia oscura en SDSS~J1627-0053}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+
+% Macros globales para consistencia de notación
+\newcommand{\Msun}{M_\odot}
+\newcommand{\Lsun}{L_\odot}
+\newcommand{\thetaE}{\theta_E}
+\newcommand{\Mtot}{M_{\mathrm{tot}}}
+\newcommand{\Mstar}{M_*}
+\newcommand{\fDM}{f_{\mathrm{DM}}}
+\newcommand{\Sigmacrit}{\Sigma_{\mathrm{crit}}}
+\newcommand{\Reff}{R_{\mathrm{eff}}}
+\newcommand{\kmsMpc}{\mathrm{km\,s^{-1}\,Mpc^{-1}}}
+
+\title{\Large\bfseries Lentes Gravitacionales Fuertes y Evidencia de Materia Oscura en un Universo FLRW:\\ Modelado de SDSS~J1627-0053 con Imágenes del Telescopio Espacial Hubble}
+\author{Miguel Ángel Rocha Zendejas \\
+\small Licenciatura en Física, División de Ciencias e Ingenierías (DCI) \\
+\small Universidad de Guanajuato, Campus León}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\IfFileExists{sections/00_resumen.tex}{\input{sections/00_resumen.tex}}{}
+\IfFileExists{sections/01_introduccion.tex}{\input{sections/01_introduccion.tex}}{}
+\IfFileExists{sections/02_motivacion.tex}{\input{sections/02_motivacion.tex}}{}
+\IfFileExists{sections/03_marco_teorico.tex}{\input{sections/03_marco_teorico.tex}}{}
+\IfFileExists{sections/04_metodologia.tex}{\input{sections/04_metodologia.tex}}{}
+\IfFileExists{sections/05_resultados.tex}{\input{sections/05_resultados.tex}}{}
+\IfFileExists{sections/06_conclusiones.tex}{\input{sections/06_conclusiones.tex}}{}
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+
+\appendix
+\IfFileExists{sections/07_apendices.tex}{\input{sections/07_apendices.tex}}{}
+
+\end{document}

@@ -1,0 +1,88 @@
+\section{Resultados y Análisis}
+\label{sec:resultados}
+
+\subsection{Ajuste de la lente y diagnóstico de residuales}
+El modelo \texttt{SIE+SHEAR} con doble perfil de Sérsic para la lente alcanza $\chi^2 = 4507.00$ para $\mathrm{dof} = 6202$ grados de libertad ($\chi^2_\nu = 0.73$). La Figura~\ref{fig:lens_model} compara la observación calibrada de HST con la reconstrucción convolucionada, el mapa de residuales normalizados y la galaxia fuente desproyectada.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_lens_model.pdf}
+    \caption{Modelado directo de SDSS~J1627-0053 en HST \texttt{ACS/WFC} (\texttt{F814W}). \textbf{A:} Recorte calibrado ($80 \times 80\ \mathrm{px}$, estiramiento \texttt{asinh}). \textbf{B:} Modelo \texttt{SIE+SHEAR} + doble Sérsic con curva crítica tangencial (cian). \textbf{C:} Residuales normalizados $(I_{\mathrm{obs}} - I_{\mathrm{mod}})/\sigma$ con los $172\ \mathrm{px}$ enmascarados en gris ($\chi^2_\nu = 0.73$). \textbf{D:} Fuente reconstruida en el plano $\vec{\beta}$ y cáustica tangencial (verde).}
+    \label{fig:lens_model}
+\end{figure}
+
+El mapa de residuales (Panel~C) es consistente con ruido aleatorio, sin arcos remanentes ni patrones dipolares en el núcleo. Que $\chi^2_\nu$ resulte menor que la unidad responde a la correlación espacial entre píxeles vecinos introducida por el algoritmo de \emph{drizzling} en productos \texttt{\_drc.fits}, lo que provoca que la varianza independiente por píxel de la Ec.~\eqref{eq:pixel_variance} sea ligeramente conservadora. En el plano fuente (Panel~D), la galaxia de fondo reconstruida ($\Reff = 0.150''$, $n = 1.15$, morfología compatible con un disco compacto a $z_s = 0.5241$) cruza directamente la cáustica tangencial en astroide, produciendo el anillo de Einstein casi completo.
+
+La Tabla~\ref{tab:fit_params} resume los parámetros del potencial de masa obtenidos con PSO y MCMC junto con el valor de referencia de SLACS~V \citep{Bolton2008}. La mediana posterior $\thetaE = 1.2148^{+0.0022}_{-0.0026}''$ concuerda a $+0.40\%$ con el valor publicado ($\theta_{E,\mathrm{SLACS}} = 1.21''$). El potencial deflector presenta elipticidad moderada ($q_{\mathrm{SIE}} = 0.867$), cizallamiento externo débil ($|\gamma_{\mathrm{ext}}| = 0.0279$) y centroide alineado con el pico luminoso dentro de $\sim 0.02''$ ($< 0.5\ \mathrm{px}$). En el brillo superficial de la lente, la inversión lineal asignó amplitud negativa a la componente interna ($\Reff = 1.083''$, $n = 1.33$, $\mathrm{amp} = -56.22\ \mathrm{e^-\,s^{-1}}$) y positiva a la envolvente externa ($\Reff = 2.430''$, $n = 4.45$, $\mathrm{amp} = +41.40\ \mathrm{e^-\,s^{-1}}$); ambas operan como una base empírica cuya suma permanece estrictamente positiva en todo el dominio y suaviza la cúspide central de un perfil de de Vaucouleurs.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parámetros del potencial de masa (\texttt{SIE+SHEAR}) y bondad de ajuste para SDSS~J1627-0053.}
+    \label{tab:fit_params}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Parámetro} & \textbf{Óptimo PSO} & \textbf{Mediana MCMC ($\pm 1\sigma$)} & \textbf{SLACS~V \citep{Bolton2008}} \\
+        \midrule
+        $\thetaE\ ['']$ & $1.2165$ & $1.2148^{+0.0022}_{-0.0026}$ & $1.21$ \\
+        $e_1$ (SIE) & $-0.0631$ & $-0.0699^{+0.0047}_{-0.0052}$ & --- \\
+        $e_2$ (SIE) & $-0.0160$ & $-0.0146^{+0.0042}_{-0.0049}$ & --- \\
+        $q_{\mathrm{SIE}}$\textsuperscript{a} & $0.878$ & $0.867$ & --- \\
+        $\phi_{\mathrm{SIE}}\ [^\circ]$\textsuperscript{a} & $-82.9$ & $-84.1$ & --- \\
+        $(\Delta x_0, \Delta y_0)\ ['']$ & $(+0.0266, -0.0044)$ & --- & --- \\
+        $\gamma_1$ (SHEAR) & $-0.0198$ & $-0.0221^{+0.0026}_{-0.0031}$ & --- \\
+        $\gamma_2$ (SHEAR) & $-0.0166$ & $-0.0171^{+0.0022}_{-0.0028}$ & --- \\
+        $|\gamma_{\mathrm{ext}}|$\textsuperscript{a} & $0.0258$ & $0.0279$ & --- \\
+        $\chi^2 / \mathrm{dof}$ ($\chi^2_\nu$) & $4507.00 / 6202\ (0.73)$ & --- & --- \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1mm}
+    \footnotesize{\textsuperscript{a} Valores MCMC calculados a partir de las medianas posteriores de $(e_1, e_2)$ y $(\gamma_1, \gamma_2)$.}
+\end{table}
+
+\subsection{Distancias FLRW y presupuesto de masa proyectada}
+Para la cosmología fiducial de \citet{Planck2020}, la Ec.~\eqref{eq:chi} rinde $\chi(z_l) = 874.12\ \mathrm{Mpc}$ y $\chi(z_s) = 2027.92\ \mathrm{Mpc}$, correspondientes a $D_l = 723.85\ \mathrm{Mpc}$, $D_s = 1330.57\ \mathrm{Mpc}$ y $D_{ls} = 757.03\ \mathrm{Mpc}$. Emplear la resta euclidiana $D_s - D_l = 606.71\ \mathrm{Mpc}$ subestimaría $D_{ls}$ en $-19.86\%$, introduciendo una sobreestimación artificial de $+24.8\%$ en $\Mtot(<\thetaE)$.
+
+A partir de $\thetaE = 1.2148 \pm 0.0024''$, el radio físico de Einstein es $R_E = 4.263 \pm 0.008\ \mathrm{kpc}$ y la densidad superficial crítica vale $\Sigmacrit = 4.038 \times 10^9\ \Msun\,\mathrm{kpc}^{-2}$. La masa gravitacional total proyectada dentro de $R_E$ resulta:
+\begin{equation}
+\Mtot(<\thetaE) = (2.305 \pm 0.009) \times 10^{11}\ \Msun \qquad \left(\log_{10}\frac{\Mtot}{\Msun} = 11.363\right).
+\end{equation}
+
+En la rama electromagnética, la luz sin convolucionar de la lente encerrada en $r \le \thetaE$ suma $1417.27\ \mathrm{e^-\,s^{-1}}$, frente a $1411.46\ \mathrm{e^-\,s^{-1}}$ para el perfil convolucionado (un efecto de apertura de la PSF de apenas $-0.41\%$, consistente con $\thetaE \gg \mathrm{FWHM}_{\mathrm{PSF}}$). La calibración AB entrega $m_{\mathrm{AB}}(<\thetaE) = 18.07\ \mathrm{mag}$, $M_{\mathrm{AB}}(<\thetaE) = -22.25\ \mathrm{mag}$ (con $\mu = 40.12\ \mathrm{mag}$ y $K = 0.20\ \mathrm{mag}$) y $L_{\mathrm{F814W}}(<\thetaE) = 5.086 \times 10^{10}\ \Lsun$. La Tabla~\ref{tab:mass_budget} recoge el conjunto de magnitudes cosmológicas, fotométricas y de masa.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Distancias FLRW, fotometría de apertura ($r \le \thetaE$) y presupuesto de masa proyectada para SDSS~J1627-0053.}
+    \label{tab:mass_budget}
+    \begin{tabular}{lcll}
+        \toprule
+        \textbf{Cantidad} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad / Nota} \\
+        \midrule
+        Distancia angular lente & $D_l$ & $723.85$ & $\mathrm{Mpc}$ \\
+        Distancia angular fuente & $D_s$ & $1330.57$ & $\mathrm{Mpc}$ \\
+        Distancia angular lente-fuente & $D_{ls}$ & $757.03$ & $\mathrm{Mpc}$ ($D_s - D_l = 606.71\ \mathrm{Mpc}$) \\
+        Distancia de luminosidad & $D_L(z_l)$ & $1055.59$ & $\mathrm{Mpc}$ ($\mu = 40.12\ \mathrm{mag}$) \\
+        Radio físico de Einstein & $R_E$ & $4.263 \pm 0.008$ & $\mathrm{kpc}$ ($1\sigma$ MCMC) \\
+        Densidad superficial crítica & $\Sigmacrit$ & $4.038 \times 10^{9}$ & $\Msun\,\mathrm{kpc}^{-2}$ \\
+        Masa gravitacional total & $\Mtot(<\thetaE)$ & $(2.305 \pm 0.009) \times 10^{11}$ & $\Msun$ ($\log_{10} = 11.363$) \\
+        \midrule
+        Magnitud aparente ($r \le \thetaE$) & $m_{\mathrm{AB}}$ & $18.07$ & $\mathrm{mag}$ (\texttt{F814W}) \\
+        Luminosidad ($r \le \thetaE$) & $L_{\mathrm{F814W}}$ & $5.086 \times 10^{10}$ & $\Lsun$ ($K = 0.20\ \mathrm{mag}$) \\
+        Masa estelar (Chabrier) & $M_{*,\mathrm{Chab}}$ & $1.017 \times 10^{11}$ & $\Msun$ ($\Upsilon_{*,I} = 2.0\ \Msun/\Lsun$) \\
+        Fracción oscura (Chabrier) & $f_{\mathrm{DM,Chab}}$ & $55.9 \pm 0.2$ & $\%$ (error estadístico) \\
+        Masa estelar (Salpeter) & $M_{*,\mathrm{Salp}}$ & $1.780 \times 10^{11}$ & $\Msun$ ($\Upsilon_{*,I} = 3.5\ \Msun/\Lsun$) \\
+        Fracción oscura (Salpeter) & $f_{\mathrm{DM,Salp}}$ & $22.8 \pm 0.3$ & $\%$ (error estadístico) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Sensibilidad cosmológica e incertidumbre en la IMF}
+Al barrer los parámetros de fondo en un universo FLRW plano (Figura~\ref{fig:cosmo_sens}, Panel~A), la masa proyectada obedece el escalamiento exacto $\Mtot \propto H_0^{-1}$: adoptar la medición local de SH0ES ($H_0 = 73.04\ \kmsMpc$; \citealp{Riess2022}) en lugar de Planck 2018 ($H_0 = 67.66\ \kmsMpc$) reduce la masa inferida de $2.305 \times 10^{11}\ \Msun$ a $2.136 \times 10^{11}\ \Msun$ ($-7.4\%$). En cambio, las curvas para $\Omega_m \in \{0.25, 0.310, 0.40\}$ prácticamente se superponen; a $z_l = 0.2076$ y $z_s = 0.5241$, aumentar $\Omega_m$ acorta $\chi(z_l)$ y $\chi(z_s) - \chi(z_l)$ en proporciones casi idénticas, cancelando la variación en el factor geométrico $D_l D_s / D_{ls}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_cosmology_sensitivity.pdf}
+    \caption{\textbf{A:} Variación de $\Mtot(<\thetaE)$ con $H_0$ y $\Omega_m$ en cosmología FLRW plana; la banda sombreada indica el intervalo $1\sigma$ heredado de $\thetaE$. \textbf{B:} Fracción proyectada de materia oscura $\fDM(<\thetaE)$ frente a $\Upsilon_{*,I}$, destacando las normalizaciones de Chabrier ($55.9\%$) y Salpeter ($22.8\%$).}
+    \label{fig:cosmo_sens}
+\end{figure}
+
+El Panel~B de la Figura~\ref{fig:cosmo_sens} establece que la masa estelar luminosa es insuficiente para reproducir la deflexión gravitacional observada bajo ambas IMFs canónicas: dentro de $R_E = 4.263\ \mathrm{kpc}$, la fracción de materia oscura alcanza $\fDM = 55.9\%$ bajo Chabrier y permanece positiva en $\fDM = 22.8\%$ incluso bajo la IMF más pesada de Salpeter. La brecha sistemática de $33.1$ puntos porcentuales entre ambas normalizaciones supera por dos órdenes de magnitud tanto el error estadístico del ajuste ($\pm 0.2\%$--$0.3\%$) como la tensión de $H_0$, confirmando que la incertidumbre dominante en la separación bariónica-oscura es la normalización de la IMF estelar \citep{Auger2009}.

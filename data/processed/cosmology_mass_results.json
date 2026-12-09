@@ -1,0 +1,58 @@
+{
+  "target": "SDSS J1627-0053",
+  "redshifts": {
+    "z_l": 0.2076,
+    "z_s": 0.5241
+  },
+  "cosmology_fiducial": {
+    "name": "Planck18",
+    "H0": 67.66,
+    "Om0": 0.30966,
+    "Ode0": 0.69034
+  },
+  "distances_Mpc": {
+    "chi_l_Mpc": 874.1241174198574,
+    "chi_s_Mpc": 2027.9168616867828,
+    "D_l_Mpc": 723.8523661972982,
+    "D_s_Mpc": 1330.5668011854752,
+    "D_ls_Mpc": 757.0321791660162,
+    "D_L_lens_Mpc": 1055.5922841962197,
+    "naive_Ds_minus_Dl_Mpc": 606.714434988177,
+    "naive_error_pct": -19.85618951408864
+  },
+  "lensing": {
+    "theta_E_arcsec": 1.2147798627748911,
+    "theta_E_err_arcsec": 0.002373083597172254,
+    "theta_E_source": "MCMC (mediana y 1-sigma)",
+    "R_E_kpc": 4.263069857031476,
+    "R_E_err_kpc": 0.008327946043007099,
+    "sigma_crit_msun_kpc2": 4037781346.749923,
+    "M_tot_Msun": 230535371068.1778,
+    "M_tot_err_Msun": 900705921.1538645,
+    "log10_M_tot": 11.362737568689715
+  },
+  "photometry_and_stellar_mass": {
+    "counts_unconv_e_s": 1417.2683170208938,
+    "counts_conv_e_s": 1411.4609423135914,
+    "F_lambda_cgs": 9.928266438882888e-17,
+    "F_nu_cgs": 2.1448253205206347e-27,
+    "m_AB_aperture": 18.07152017993719,
+    "distance_modulus": 40.117481035519276,
+    "K_correction_F814W": 0.2,
+    "M_sun_F814W_AB": 4.52,
+    "M_AB_abs_aperture": -22.245960855582087,
+    "L_F814W_Lsun": 50860935290.9307,
+    "chabrier": {
+      "upsilon_I": 2.0,
+      "M_star_Msun": 101721870581.8614,
+      "f_DM": 0.5587580764264651,
+      "f_DM_err_stat": 0.0017239402846623017
+    },
+    "salpeter": {
+      "upsilon_I": 3.5,
+      "M_star_Msun": 178013273518.25745,
+      "f_DM": 0.22782663374631407,
+      "f_DM_err_stat": 0.003016895498159028
+    }
+  }
+}

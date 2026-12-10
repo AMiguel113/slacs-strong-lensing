@@ -7,7 +7,7 @@ El modelo \texttt{SIE+SHEAR} con doble perfil de Sérsic para la lente alcanza $
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{fig1_lens_model.pdf}
-    \caption{Modelado directo de SDSS~J1627-0053 en HST \texttt{ACS/WFC} (\texttt{F814W}). \textbf{A:} Recorte calibrado ($80 \times 80\ \mathrm{px}$, estiramiento \texttt{asinh}). \textbf{B:} Modelo \texttt{SIE+SHEAR} + doble Sérsic con curva crítica tangencial (cian). \textbf{C:} Residuales normalizados $(I_{\mathrm{obs}} - I_{\mathrm{mod}})/\sigma$ con los $172\ \mathrm{px}$ enmascarados en gris ($\chi^2_\nu = 0.73$). \textbf{D:} Fuente reconstruida en el plano $\vec{\beta}$ y cáustica tangencial (verde).}
+    \caption{Modelado directo de SDSS~J1627-0053 en HST \texttt{ACS/WFC} (\texttt{F814W}). \textbf{A:} Recorte calibrado ($80 \times 80\ \mathrm{px}$, estiramiento \texttt{asinh}). \textbf{B:} Solución óptima PSO ($\thetaE = 1.217''$) con curva crítica tangencial (cian); el análisis cosmológico posterior emplea la mediana MCMC ($1.2148''$). \textbf{C:} Residuales normalizados $(I_{\mathrm{obs}} - I_{\mathrm{mod}})/\sigma$ con los $172\ \mathrm{px}$ enmascarados en gris ($\chi^2_\nu = 0.73$). \textbf{D:} Fuente reconstruida en el plano $\vec{\beta}$ y cáustica tangencial (verde).}
     \label{fig:lens_model}
 \end{figure}
 
@@ -38,7 +38,7 @@ La Tabla~\ref{tab:fit_params} resume los parámetros del potencial de masa obten
         \bottomrule
     \end{tabular}
     \vspace{1mm}
-    \footnotesize{\textsuperscript{a} Valores MCMC calculados a partir de las medianas posteriores de $(e_1, e_2)$ y $(\gamma_1, \gamma_2)$.}
+    \footnotesize{\textsuperscript{a} Valores MCMC calculados a partir de las medianas posteriores de $(e_1, e_2)$ y $(\gamma_1, \gamma_2)$. La última columna contrasta directamente el radio de Einstein publicado en SLACS~V ($+0.40\%$ frente a MCMC).}
 \end{table}
 
 \subsection{Distancias FLRW y presupuesto de masa proyectada}
@@ -89,4 +89,4 @@ Al barrer los parámetros de fondo en un universo FLRW plano (Figura~\ref{fig:co
     \label{fig:cosmo_sens}
 \end{figure}
 
-El Panel~B de la Figura~\ref{fig:cosmo_sens} establece que la masa estelar luminosa es insuficiente para reproducir la deflexión gravitacional observada bajo ambas IMFs canónicas: dentro de $R_E = 4.263\ \mathrm{kpc}$, la fracción de materia oscura alcanza $\fDM = 55.9\%$ bajo Chabrier y permanece positiva en $\fDM = 22.8\%$ incluso bajo la IMF más pesada de Salpeter. La brecha sistemática de $33.1$ puntos porcentuales entre ambas normalizaciones supera por dos órdenes de magnitud tanto el error estadístico del ajuste ($\pm 0.2\%$--$0.3\%$) como la tensión de $H_0$, confirmando que la incertidumbre dominante en la separación bariónica-oscura es la normalización de la IMF estelar \citep{Auger2009}.
+El Panel~B de la Figura~\ref{fig:cosmo_sens} establece que la masa estelar luminosa es insuficiente para reproducir la deflexión gravitacional observada bajo ambas IMFs canónicas: dentro de $R_E = 4.263\ \mathrm{kpc}$, la fracción de materia oscura alcanza $\fDM = 55.9\%$ bajo Chabrier y permanece positiva en $\fDM = 22.8\%$ incluso bajo la IMF más pesada de Salpeter. La brecha sistemática de $33.1$ puntos porcentuales entre ambas normalizaciones supera por dos órdenes de magnitud tanto el error estadístico del ajuste ($\pm 0.2\%$--$0.3\%$) como la tensión de $H_0$, confirmando que la incertidumbre dominante en la separación bariónica-oscura es la normalización de la IMF estelar, en concordancia cualitativa con los análisis multibanda de \citet{Auger2009} (quienes reportan masas estelares totales integradas y no únicamente dentro de la apertura $r \le \thetaE$).

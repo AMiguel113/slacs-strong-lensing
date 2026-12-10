@@ -356,7 +356,6 @@ def main():
     ax1.grid(True, alpha=0.3)
     ax1.legend(fontsize=8.5, loc="lower left")
 
-    fig.suptitle("Análisis Cosmológico y Contenido de Materia Oscura — SDSS J1627-0053", fontsize=12.5, y=1.01)
     plt.tight_layout()
     fig.savefig("figures/fig2_cosmology_sensitivity.pdf", bbox_inches="tight")
     fig.savefig("figures/fig2_cosmology_sensitivity.png", dpi=200, bbox_inches="tight")

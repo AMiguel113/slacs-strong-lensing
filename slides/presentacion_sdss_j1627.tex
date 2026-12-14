@@ -1,0 +1,437 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Codificación, tipografía e idioma (consistente con reporte_sdss_j1627.tex)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla]{babel}
+\decimalpoint
+
+% Matemáticas, figuras, tablas y bibliografía
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,shapes.geometric}
+
+% Ruta de figuras (funciona en slides/, raíz del repo y Overleaf)
+\graphicspath{{../figures/}{figures/}{./}}
+
+% Macros globales del reporte
+\newcommand{\Msun}{M_\odot}
+\newcommand{\Lsun}{L_\odot}
+\newcommand{\thetaE}{\theta_E}
+\newcommand{\Mtot}{M_{\mathrm{tot}}}
+\newcommand{\Mstar}{M_*}
+\newcommand{\fDM}{f_{\mathrm{DM}}}
+\newcommand{\Sigmacrit}{\Sigma_{\mathrm{crit}}}
+\newcommand{\Reff}{R_{\mathrm{eff}}}
+\newcommand{\kmsMpc}{\mathrm{km\,s^{-1}\,Mpc^{-1}}}
+
+% Tema limpio y paleta sobria
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\definecolor{UGNavy}{RGB}{22,48,82}
+\definecolor{UGSlate}{RGB}{52,84,122}
+\definecolor{UGAccent}{RGB}{158,42,43}
+\definecolor{UGLight}{RGB}{242,245,249}
+
+\setbeamercolor{structure}{fg=UGNavy}
+\setbeamercolor{palette primary}{bg=UGNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=UGSlate,fg=white}
+\setbeamercolor{palette tertiary}{bg=UGNavy!85!black,fg=white}
+\setbeamercolor{titlelike}{bg=UGNavy,fg=white}
+\setbeamercolor{frametitle}{bg=UGNavy,fg=white}
+\setbeamercolor{block title}{bg=UGSlate,fg=white}
+\setbeamercolor{block body}{bg=UGLight,fg=black}
+\setbeamercolor{block title alerted}{bg=UGAccent,fg=white}
+\setbeamercolor{block body alerted}{bg=UGAccent!8!white,fg=black}
+
+\renewcommand{\arraystretch}{1.16}
+
+% Metadatos institucionales
+\title[SDSS~J1627-0053 con HST]{Pesando una galaxia con gravedad:\\ reconstrucción del lente fuerte SDSS~J1627-0053 con datos del Hubble}
+\subtitle{Proyecto final --- Licenciatura en Física, DCI, Universidad de Guanajuato}
+\author[M.~Á.~Rocha Zendejas]{Miguel Ángel Rocha Zendejas}
+\institute[DCI -- UG]{División de Ciencias e Ingenierías (DCI)\\ Universidad de Guanajuato, Campus León}
+\date{14 de diciembre de 2026}
+
+\begin{document}
+
+% ==============================================================================
+% DIAPOSITIVA 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 2: LA IDEA FÍSICA (AMPLIADA)
+% ==============================================================================
+\begin{frame}{La idea física: ¿cómo se ``pesa'' una galaxia con luz?}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{itemize}
+        \item Una galaxia masiva en primer plano ($z_l = 0.2076$) curva el espacio-tiempo local y actúa como una lente convergente sobre una galaxia más lejana ($z_s = 0.5241$).
+        \vspace{0.35em}
+        \item Cuando la densidad superficial de masa supera un umbral crítico ($\Sigma > \Sigmacrit$) y la alineación es casi colineal ($\vec{\beta} \approx 0$), se forman \textbf{imágenes múltiples} o un \textbf{anillo de Einstein} de radio angular $\thetaE$.
+        \vspace{0.35em}
+        \item \textbf{Independencia de estado dinámico:} la deflexión mide la \textbf{masa gravitacional total} encerrada dentro de $\thetaE$ (materia bariónica + materia oscura) sin asumir equilibrio hidrostático.
+      \end{itemize}
+      \vspace{0.35em}
+      \begin{block}{Separación de materia oscura}
+        Combinando el radio $\thetaE$ con la fotometría estelar dentro de la misma apertura, la fracción de materia oscura queda determinada por $\fDM = 1 - \Mstar/\Mtot$.
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \vspace{0.3em}
+      \begin{tikzpicture}[scale=0.86, every node/.style={font=\footnotesize}]
+        % Eje óptico
+        \draw[dashed, gray] (0,0) -- (6.3,0);
+
+        % Observador
+        \node[circle, fill=UGNavy, inner sep=2.5pt] (obs) at (0.25,0) {};
+        \node[below=6pt of obs, align=center] {\textbf{Observador}\\(HST)};
+
+        % Lente
+        \node[ellipse, fill=UGSlate!30, draw=UGNavy, thick, minimum width=0.52cm, minimum height=1.35cm] (lens) at (3.1,0) {};
+        \node[below=24pt of lens, align=center] {\textbf{Lente}\\SDSS~J1627\\$z_l = 0.2076$};
+
+        % Fuente
+        \node[circle, fill=UGAccent, inner sep=3pt] (src) at (6.0,0) {};
+        \node[below=8pt of src, align=center] {\textbf{Fuente}\\$z_s = 0.5241$};
+
+        % Rayos desviados
+        \draw[thick, UGNavy, -{Stealth[length=5pt]}] (src) -- (3.1, 1.05) -- (obs);
+        \draw[thick, UGNavy, -{Stealth[length=5pt]}] (src) -- (3.1,-1.05) -- (obs);
+
+        % Imagen aparente (anillo)
+        \draw[dotted, UGAccent, thick] (obs) -- (5.5, 1.92);
+        \draw[dotted, UGAccent, thick] (obs) -- (5.5,-1.92);
+        \node[UGAccent, align=center] at (4.55, 2.08) {Anillo aparente ($\thetaE$)};
+
+        % Ángulo theta_E
+        \draw[UGAccent, thick] (1.15,0) arc (0:20:0.9);
+        \node[UGAccent] at (1.52, 0.27) {$\thetaE$};
+
+        % Ángulo de deflexión hat{alpha}
+        \draw[dashed, gray] (3.1, 1.05) -- (1.9, 1.48);
+        \node[UGNavy] at (2.35, 1.45) {$\hat{\alpha}$};
+
+        % Distancias angulares
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, gray] (0.25,-2.35) -- (3.1,-2.35) node[midway, below] {$D_l$};
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, gray] (3.1,-2.35) -- (6.0,-2.35) node[midway, below] {$D_{ls}$};
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, gray] (0.25,-3.05) -- (6.0,-3.05) node[midway, below] {$D_s$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 3: MARCO TEÓRICO DE LENTES GRAVITACIONALES
+% ==============================================================================
+\begin{frame}{Marco teórico I: ecuación de la lente y masa proyectada}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item \textbf{Deflexión en campo débil} \citep{Narayan1996}: en Relatividad General, el potencial gravitacional $\Phi$ produce un índice efectivo $n \approx 1 - 2\Phi/c^2$, duplicando el valor newtoniano para parámetro de impacto $b = D_l\theta$:
+        \[
+          \hat{\alpha}(b) = \frac{4GM(<b)}{c^2 b}
+        \]
+
+        \item \textbf{Ecuación de la lente:} relaciona la posición angular real $\vec{\beta}$ de la fuente con la observada $\vec{\theta}$ mediante el ángulo de deflexión reducido $\vec{\alpha}(\vec{\theta}) = \frac{D_{ls}}{D_s}\vec{\hat{\alpha}}(D_l\vec{\theta})$:
+        \[
+          \vec{\beta} = \vec{\theta} - \vec{\alpha}(\vec{\theta})
+        \]
+      \end{enumerate}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \setcounter{enumi}{2}
+        \item \textbf{Densidad superficial crítica:} escala característica que separa el régimen débil del fuerte:
+        \[
+          \Sigmacrit = \frac{c^2}{4\pi G}\,\frac{D_s}{D_l D_{ls}}
+        \]
+
+        \item \textbf{Radio de Einstein y masa encerrada:} para una fuente alineada ($\vec{\beta} = \vec{0}$) con distribución axialmente simétrica, la imagen forma un anillo de radio $\thetaE$ cuya masa proyectada es:
+        \[
+          \Mtot(<\thetaE)  = \frac{c^2}{4G}\,\frac{D_l D_s}{D_{ls}}\,\thetaE^2
+        \]
+      \end{enumerate}
+      \vspace{-0.2em}
+      \begin{block}{Escala física en la lente}
+        El radio físico proyectado del anillo es $R_E = D_l\,\thetaE$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 4: MARCO TEÓRICO II — DISTANCIAS COSMOLÓGICAS FLRW
+% ==============================================================================
+\begin{frame}{Marco teórico II: distancias angulares en un universo FLRW}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{itemize}
+        \item En un universo plano $\Lambda$CDM \citep{Ryden2017,Planck2020}, la \textbf{distancia comóvil} radial hasta un corrimiento al rojo $z$ se obtiene integrando la expansión de Hubble:
+        \[
+          \chi(z) = \frac{c}{H_0}\int_0^z \frac{\mathrm{d}z'}{\sqrt{\Omega_m(1+z')^3 + \Omega_\Lambda}}
+        \]
+
+        \item Las \textbf{distancias de diámetro angular} entre observador, lente ($z_l$) y fuente ($z_s$) escalan por el factor de expansión al momento de emisión:
+        \begin{gather*}
+          D_l = \frac{\chi(z_l)}{1+z_l}, \qquad D_s = \frac{\chi(z_s)}{1+z_s} \\[4pt]
+          D_{ls} = \frac{\chi(z_s) - \chi(z_l)}{1+z_s}
+        \end{gather*}
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{¿Por qué $D_{ls} \neq D_s - D_l$?}
+        \footnotesize
+        Las distancias comóviles sí son aditivas ($\chi_{ls} = \chi_s - \chi_l$), pero las distancias angulares se dividen entre factores de escala distintos: $(1+z_l) \neq (1+z_s)$.
+      \end{alertblock}
+      \vspace{0.35em}
+      \begin{block}{Impacto cuantitativo en SDSS~J1627}
+        \footnotesize
+        \begin{itemize}
+          \item Valor FLRW exacto: $D_{ls} = \mathbf{757.03\ \text{Mpc}}$.
+          \item Resta euclidiana: $D_s - D_l = 606.71\ \text{Mpc}$.
+          \item Error en $D_{ls}$: \textbf{$-19.86\%$}.
+          \item Sesgo en $\Mtot(<\thetaE)$: \textbf{$+24.8\%$}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 5: METODOLOGÍA
+% ==============================================================================
+\begin{frame}{Metodología: reconstruyendo el flujo paso a paso con Gemini Neon}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={
+      rectangle, rounded corners=3pt, draw=UGNavy, fill=UGLight, thick,
+      text width=2.85cm, minimum height=1.1cm, align=center, font=\footnotesize
+    },
+    arr/.style={-{Stealth[length=6pt]}, thick, UGSlate}
+  ]
+    \node[box] (s1) {\textbf{1. Datos HST}\\Archivo MAST\\(\texttt{F814W}, $420\ \text{s}$)};
+    \node[box, right=of s1] (s2) {\textbf{2. Limpieza y PSF}\\Cielo, estrella real\\y rayos cósmicos};
+    \node[box, right=of s2] (s3) {\textbf{3. Ajuste de modelo}\\Masa + luz lente\\+ fuente (\texttt{lenstronomy})};
+    \node[box, right=of s3] (s4) {\textbf{4. Cosmología}\\Integrales FLRW\\y masa / $\fDM$};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+  \end{tikzpicture}
+
+  \vspace{0.85em}
+  \raggedright
+  \begin{itemize}
+    \item \textbf{Datos reales:} imagen calibrada del Hubble (\texttt{ACS/WFC}, filtro \texttt{F814W}, $0.05''/\text{px}$) descargada de MAST.
+    \vspace{0.25em}
+    \item \textbf{Preprocesamiento:} corrección del desfase astrométrico ($\sim 0.9''$), resta del fondo de cielo, extracción de una estrella aislada del campo para modelar la PSF ($\mathrm{FWHM} = 2.69\ \text{px}$) y máscara para ignorar $172$ píxeles de rayos cósmicos ($2.69\%$).
+    \vspace{0.25em}
+    \item \textbf{Ajuste del modelo} \citep{Birrer2018,ForemanMackey2013}: ajuste conjunto de masa (\texttt{SIE + Shear}), luz de la lente (doble Sérsic) y fuente (Sérsic) mediante PSO + MCMC (\texttt{emcee}).
+    \vspace{0.25em}
+    \item \textbf{Uso de IA:} flujo implementado en Python con apoyo de \textbf{Gemini Neon}, auditando cada etapa contra \citet{Bolton2008} y \citet{Auger2009}.
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 6: RESULTADOS I (FIGURA 1 AMPLIADA Y DETALLADA)
+% ==============================================================================
+\begin{frame}{Resultados I: reconstrucción de la imagen y el anillo}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.79\textheight,keepaspectratio]{fig1_lens_model.pdf}
+    \end{column}
+
+    \begin{column}{0.40\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Paneles A y B:} el modelo reproduce tanto el perfil elíptico central de la lente como la morfología completa del anillo de Einstein.
+        \vspace{0.25em}
+        \item \textbf{Panel C (Residuales):} al restar modelo menos observación queda ruido gaussiano sin estructura ($\chi^2_\nu = 0.73$ en $6202$ grados de libertad; zonas grises = máscara de rayos cósmicos).
+        \vspace{0.25em}
+        \item \textbf{Panel D (Plano fuente $\vec{\beta}$):} la galaxia de fondo reconstruida cruza la cáustica tangencial (curva verde), generando la alta magnificación del anillo.
+        \vspace{0.25em}
+        \item \textbf{Geometría de masa:} cociente de ejes $q_{\mathrm{SIE}} = 0.867$ y cizallamiento externo $|\gamma_{\mathrm{ext}}| = 0.0279$.
+      \end{itemize}
+      \vspace{0.25em}
+      \begin{block}{Validación contra SLACS V}
+        \footnotesize
+        $\thetaE = 1.2148''$ (MCMC) vs.\ $1.21''$ en \citet{Bolton2008} $\Longrightarrow$ \textbf{acuerdo a $+0.40\%$}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 7: RESULTADOS II (DISTANCIAS FLRW Y MASA TOTAL COMPLETA)
+% ==============================================================================
+\begin{frame}{Resultados II: distancias FLRW y masa gravitacional total}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \vspace{0.2em}
+      \resizebox{\linewidth}{!}{%
+        \begin{tabular}{@{}l c l@{}}
+          \toprule
+          \textbf{Cantidad física} & \textbf{Valor obtenido} & \textbf{Detalle / Escala} \\
+          \midrule
+          Distancia a la lente ($D_l$) & $723.85\ \text{Mpc}$ & $z_l = 0.2076$ \\
+          Distancia a la fuente ($D_s$) & $1330.57\ \text{Mpc}$ & $z_s = 0.5241$ \\
+          Distancia lente--fuente ($D_{ls}$) & $757.03\ \text{Mpc}$ & vs.\ $606.71\ \text{Mpc}$ ($D_s - D_l$) \\
+          Densidad crítica ($\Sigmacrit$) & $2.833 \times 10^9\,\Msun/\text{kpc}^2$ & Umbral de lente fuerte \\
+          Radio físico ($R_E = D_l\thetaE$) & $4.263 \pm 0.008\ \text{kpc}$ & Escala física en la lente \\
+          \midrule
+          \textbf{Masa total} $\Mtot(<\thetaE)$ & \textbf{$(2.305 \pm 0.009) \times 10^{11}\,\Msun$} & \textbf{Dentro de $R_E$} \\
+          \bottomrule
+        \end{tabular}%
+      }
+    \end{column}
+
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Verificación numérica}
+        \footnotesize
+        Integración propia con \texttt{scipy.integrate.quad} en cosmología Planck 2018 ($H_0 = 67.66\ \kmsMpc$, $\Omega_m = 0.30966$) \citep{Planck2020}, validada contra \texttt{astropy.cosmology} \citep{Astropy2022} con diferencia $< 0.1\%$.
+      \end{block}
+      \vspace{0.35em}
+      \begin{block}{Significado astrofísico}
+        \footnotesize
+        Dentro de los \textbf{$4.26\ \text{kpc}$ centrales} de SDSS~J1627-0053 se concentra una masa total de $\sim 2.31 \times 10^{11}\,\Msun$, con incertidumbre estadística del ajuste inferior al $0.4\%$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+% ==============================================================================
+% DIAPOSITIVA 8: RESULTADOS III (FIGURA 2 Y MATERIA OSCURA)
+% ==============================================================================
+\begin{frame}{Resultados III: ¿cuánta de esa masa es materia oscura?}
+  \centering
+  \includegraphics[width=0.95\linewidth,height=0.47\textheight,keepaspectratio]{fig2_cosmology_sensitivity.pdf}
+
+  \vspace{0.35em}
+  \raggedright
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \textbf{Fotometría AB en $r \le \thetaE$} \citep{Willmer2018}: $m_{\mathrm{AB}} = 18.07\ \text{mag} \implies L_{\mathrm{F814W}} = 5.09 \times 10^{10}\,\Lsun$
+      \begin{itemize}
+        \item \textbf{IMF Chabrier} ($\Upsilon_* = 2.0$):\\
+              $\Mstar \approx 1.02 \times 10^{11}\,\Msun \implies \mathbf{\fDM = 55.9\%}$.
+        \item \textbf{IMF Salpeter} ($\Upsilon_* = 3.5$):\\
+              $\Mstar \approx 1.78 \times 10^{11}\,\Msun \implies \mathbf{\fDM = 22.8\%}$.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \textbf{Lectura física de las incertidumbres:}
+      \begin{itemize}
+        \item Incluso con poblaciones estelares pesadas, \textbf{la luz visible no basta} para explicar la deflexión observada.
+        \item La incertidumbre dominante proviene de la IMF estelar (Panel~B), seguida de la tensión en $H_0$ entre Planck 2018 y SH0ES \citep{Riess2022} (Panel~A, $\Mtot \propto 1/H_0$), mientras que $\Omega_m$ casi se cancela.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 9: CONCLUSIONES
+% ==============================================================================
+\begin{frame}{Conclusiones}
+  \begin{enumerate}
+    \item Se reconstruyó de manera reproducible el análisis de \textbf{SDSS~J1627-0053} a partir de datos reales del HST, recuperando $\thetaE = 1.2148''$ (\textbf{$+0.40\%$} respecto a SLACS~V) y $\Mtot(<\thetaE) = 2.31 \times 10^{11}\,\Msun$.
+    \vspace{0.4em}
+    \item El cálculo correcto de distancias en geometría FLRW ($D_{ls} \neq D_s - D_l$) es indispensable para evitar un sesgo de $+24.8\%$ en la masa inferida.
+    \vspace{0.4em}
+    \item Dentro de los $4.26\ \text{kpc}$ centrales existe un déficit claro de masa luminosa, implicando entre \textbf{$22.8\%$} y \textbf{$55.9\%$} de \textbf{materia oscura} según la IMF adoptada.
+    \vspace{0.4em}
+    \item Todo el código, el reporte técnico y la bitácora de uso de IA quedan abiertos y documentados para su verificación independiente.
+  \end{enumerate}
+
+  \vspace{0.6em}
+  \begin{block}{Repositorio reproducible}
+    \centering
+    \texttt{https://github.com/AMiguel113/slacs-strong-lensing}
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 10: REFERENCIAS BIBLIOGRÁFICAS
+% ==============================================================================
+\begin{frame}[allowframebreaks]{Referencias}
+  \scriptsize
+  \bibliographystyle{plainnat}
+  \begin{thebibliography}{10}
+
+    \bibitem[Astropy Collaboration(2022)]{Astropy2022}
+    Astropy Collaboration (2022).
+    \newblock The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package.
+    \newblock \emph{The Astrophysical Journal}, 935(2), 167.
+
+    \bibitem[Auger et~al.(2009)]{Auger2009}
+    Auger, M.~W., Treu, T., Bolton, A.~S., Gavazzi, R., Koopmans, L.~V.~E., Marshall, P.~J., Bundy, K., \& Moustakas, L.~A. (2009).
+    \newblock The Sloan Lens ACS Survey. IX. Colors, Lensing, and Stellar Masses of Early-Type Galaxies.
+    \newblock \emph{The Astrophysical Journal}, 705(2), 1099--1115.
+
+    \bibitem[Birrer \& Amara(2018)]{Birrer2018}
+    Birrer, S., \& Amara, A. (2018).
+    \newblock \texttt{lenstronomy}: Multi-purpose gravitational lens modelling software package.
+    \newblock \emph{Physics of the Dark Universe}, 22, 189--201.
+
+    \bibitem[Bolton et~al.(2008)]{Bolton2008}
+    Bolton, A.~S., Burles, S., Koopmans, L.~V.~E., Treu, T., Gavazzi, R., Moustakas, L.~A., Wayth, R., \& Schlegel, D.~J. (2008).
+    \newblock The Sloan Lens ACS Survey. V. The Full ACS Strong-Lens Sample.
+    \newblock \emph{The Astrophysical Journal}, 682(2), 964--984.
+
+    \bibitem[Foreman-Mackey et~al.(2013)]{ForemanMackey2013}
+    Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. (2013).
+    \newblock \texttt{emcee}: The MCMC Hammer.
+    \newblock \emph{Publications of the Astronomical Society of the Pacific}, 125(925), 306--312.
+
+    \bibitem[Narayan \& Bartelmann(1996)]{Narayan1996}
+    Narayan, R., \& Bartelmann, M. (1996).
+    \newblock Lectures on Gravitational Lensing.
+    \newblock \emph{arXiv e-prints}, \texttt{astro-ph/9606001}.
+
+    \bibitem[Planck Collaboration(2020)]{Planck2020}
+    Planck Collaboration (2020).
+    \newblock Planck 2018 results. VI. Cosmological parameters.
+    \newblock \emph{Astronomy \& Astrophysics}, 641, A6.
+
+    \bibitem[Riess et~al.(2022)]{Riess2022}
+    Riess, A.~G., Yuan, W., Macri, L.~M., et~al. (2022).
+    \newblock A Comprehensive Measurement of the Local Value of the Hubble Constant with $1\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$ Uncertainty from the Hubble Space Telescope and the SH0ES Team.
+    \newblock \emph{The Astrophysical Journal Letters}, 934(1), L7.
+
+    \bibitem[Ryden(2017)]{Ryden2017}
+    Ryden, B. (2017).
+    \newblock \emph{Introduction to Cosmology} (2nd ed.).
+    \newblock Cambridge University Press.
+
+    \bibitem[Willmer(2018)]{Willmer2018}
+    Willmer, C.~N.~A. (2018).
+    \newblock The Absolute Magnitude of the Sun in Several Filters.
+    \newblock \emph{The Astrophysical Journal Supplement Series}, 236(2), 47.
+
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
